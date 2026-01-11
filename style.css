@@ -1,0 +1,1006 @@
+/* ======================================= */
+/* 1. GLOBAL STYLES & RESET */
+/* ======================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f9;
+}
+a {
+    text-decoration: none;
+    color: #0D47A1;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: #1565C0;
+}
+section {
+    padding: 80px 40px;
+    text-align: center;
+}
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+/* PENYESUAIAN EFEK BARU: Untuk elemen ikon/SVG jika menggunakan font */
+.icon-gradient {
+    background: linear-gradient(45deg, #0D47A1, #1565C0); /* Gradient Biru */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #0D47A1; /* Fallback color */
+}
+
+/* PENYESUAIAN EFEK BARU: Tombol dengan sedikit degradasi/gradient */
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    /* Gradient Hijau yang Ditingkatkan */
+    background: linear-gradient(45deg, #00C853, #00D37F);
+    color: #fff;
+    border-color: #00D37F;
+    box-shadow: 0 4px 10px rgba(0, 211, 127, 0.2);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #00b96b, #00C853);
+    box-shadow: 0 6px 20px rgba(0, 211, 127, 0.6);
+    transform: translateY(-2px);
+}
+.btn-outline {
+    background-color: transparent;
+    color: #fff;
+    border-color: #fff;
+}
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ======================================= */
+/* 2. HEADER & NAVIGATION */
+/* ======================================= */
+header {
+    /* EFEK DEGRADASI: Header dengan gradient biru */
+    background: linear-gradient(to right, #0D47A1, #1565C0); 
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-circle {
+    /* EFEK DEGRADASI: Logo circle dengan shadow ringan */
+    background-color: #FFC107; /* Kuning */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    color: #0D47A1;
+    font-size: 18px;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+.logo small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+/* START: PENAMBAHAN UNTUK HAMBURGER MENU */
+.menu-toggle {
+    display: none; /* Sembunyikan secara default di desktop */
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px 10px;
+    order: 2; /* Pastikan tombol di sebelah kanan logo */
+}
+/* END: PENAMBAHAN UNTUK HAMBURGER MENU */
+
+
+nav a {
+    color: #fff;
+    margin-left: 25px;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    opacity: 0.9;
+}
+nav a:hover, nav a.active {
+    opacity: 1;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 3px;
+    background-color: #FFC107;
+    transition: width 0.3s ease;
+}
+nav a.active::after, nav a:hover::after {
+    width: 100%;
+}
+
+/* ======================================= */
+/* 3. HERO SECTION */
+/* ======================================= */
+.hero {
+    /* EFEK DEGRADASI: Gradien Overlay pada Gambar Background (dikelola oleh JS) */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('images/perumahan desa binuang.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    height: 70vh; 
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: background-image 1s ease-in-out, opacity 1s ease-in-out;
+    padding-top: 60px;
+}
+
+.hero p:first-child {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); /* EFEK DEGRADASI: Text Shadow */
+}
+.hero h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9); /* EFEK DEGRADASI: Text Shadow */
+}
+.hero h1 span {
+    /* EFEK DEGRADASI: Gradient pada teks yang menonjol */
+    background: linear-gradient(45deg, #FFC107, #FF9800); /* Gradient Kuning-Oranye */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #FFC107; /* Fallback color */
+}
+.hero p:nth-of-type(2) {
+    max-width: 500px;
+    margin-bottom: 40px;
+    font-size: 18px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); /* EFEK DEGRADASI: Text Shadow */
+}
+
+/* ======================================= */
+/* 4. INFO CARDS (Perbaikan Tampilan) */
+/* ======================================= */
+.info-cards {
+    background-color: #fff;
+    padding: 25px 30px; 
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 40px auto 40px auto;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15); 
+    margin-top: -80px; 
+    z-index: 10;
+}
+.info-cards .card {
+    flex: 1;
+    min-width: 100px; 
+    max-width: 200px; 
+    padding: 10px 5px; 
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+/* Penyesuaian pemisah vertikal agar sesuai dengan gap yang lebih kecil */
+.info-cards .card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -7.5px; 
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background-color: #eee;
+}
+/* EFEK DEGRADASI: Gradient pada angka */
+.info-cards .card h3 {
+    font-size: 36px; 
+    font-weight: 900;
+    margin-bottom: 0px; 
+    background: linear-gradient(45deg, #0D47A1, #1565C0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #0D47A1;
+}
+.info-cards .card p {
+    font-size: 13px; 
+    color: #555;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ======================================= */
+/* 5. ABOUT SECTION (Efek Degradasi Gambar) */
+/* ======================================= */
+.About {
+    padding: 80px 110px;
+    /* EFEK DEGRADASI: Gradient background yang lebih halus */
+    background: linear-gradient(to bottom, #f8fbff, #e9f0ff);
+    text-align: left;
+}
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+/* Gambar lebih estetik */
+.about-image {
+    flex-shrink: 0;
+    transform-style: preserve-3d;
+}
+.about-image img {
+    width: 100%;
+    max-width: 400px;
+    height: 500px;
+    border-radius: 20px;
+    object-fit: cover;
+    /* EFEK DEGRADASI BARU: Filter, Border, dan Shadow */
+    filter: saturate(0.8) contrast(1.1); /* Gambar lebih hidup tapi sedikit pudar */
+    border: 8px solid #ffffff; 
+    /* Box Shadow lebih kompleks dengan highlight kuning */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 4px rgba(255, 193, 7, 0.3);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+}
+.about-image img:hover {
+    transform: translateZ(10px) scale(1.02);
+    /* Shadow yang lebih dalam dan highlight hijau saat hover */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 0 8px rgba(0, 211, 127, 0.4); 
+    filter: saturate(1.1) contrast(1.2); /* Gambar lebih tajam saat hover */
+}
+/* Teks lebih modern */
+.about-text {
+    flex: 1;
+    max-width: 600px;
+    padding: 0 15px;
+}
+/* Judul lebih kuat */
+.about-text h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #0D47A1;
+    margin-bottom: 25px;
+    position: relative;
+}
+.about-text h2::after {
+    /* EFEK DEGRADASI: Gradient pada garis dekorasi */
+    content: "";
+    width: 70px;
+    height: 5px;
+    background: linear-gradient(to right, #FFC107, #FF9800); /* Gradient Kuning-Oranye */
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    border-radius: 2px;
+}
+/* Paragraf lebih nyaman dibaca */
+.about-text p {
+    font-size: 16.5px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+/* Subjudul sejarah */
+.about-text h3 {
+    color: #f5b301;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 30px;
+}
+
+/* ======================================= */
+/* 6. BERITA SECTION (Warisan Budaya) */
+/* ======================================= */
+.berita {
+    background-color: #fff;
+    padding-top: 40px;
+}
+.berita h2 {
+    font-size: 36px;
+    color: #0D47A1;
+    margin-bottom: 5px;
+}
+.berita p {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 40px;
+}
+.berita-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.berita-card {
+    width: 350px;
+    text-align: left;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0;
+    transform: translateY(20px); 
+}
+.berita-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.berita-card:nth-child(2) {
+    transition-delay: 0.1s;
+}
+.berita-card:nth-child(3) {
+    transition-delay: 0.2s;
+}
+.berita-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+.berita-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* EFEK DEGRADASI BARU: Filter gambar */
+    transition: filter 0.3s ease;
+    filter: grayscale(20%); /* Sedikit efek abu-abu */
+}
+.berita-card:hover img {
+    filter: grayscale(0%) brightness(1.05); /* Warna asli saat hover */
+}
+.berita-content {
+    padding: 20px;
+}
+.berita-content .kategori {
+    /* EFEK DEGRADASI: Pill dengan gradient */
+    display: inline-block;
+    background: linear-gradient(45deg, #FFC107, #FF9800);
+    color: #0D47A1;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.berita-content h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+.berita-content p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    font-style: normal;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.baca-link {
+    color: #00D37F;
+    font-weight: 600;
+}
+.lihat-semua {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* ======================================= */
+/* 7. VISI MISI SECTION */
+/* ======================================= */
+.visi-misi {
+    background-color: #f8fbff;
+    padding: 80px 40px;
+}
+.visi-misi h2 {
+    font-size: 36px;
+    color: #0D47A1;
+    margin-bottom: 10px;
+}
+.visi-misi .subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+}
+.visi-misi-boxes {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 30px;
+    text-align: left;
+}
+.visi, .misi {
+    flex: 1;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+.visi:hover {
+    box-shadow: 0 12px 25px rgba(13, 71, 161, 0.2);
+}
+.misi:hover {
+    box-shadow: 0 12px 25px rgba(0, 211, 127, 0.2);
+}
+.visi {
+    background-color: #fff;
+    /* EFEK DEGRADASI: Border top dengan gradient biru */
+    border-top: 5px solid;
+    border-image: linear-gradient(to right, #0D47A1, #1565C0) 1;
+}
+.misi {
+    background-color: #fff;
+    /* EFEK DEGRADASI: Border top dengan gradient hijau */
+    border-top: 5px solid;
+    border-image: linear-gradient(to right, #00D37F, #00C853) 1;
+}
+.visi h3, .misi h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.visi h3 {
+    color: #0D47A1;
+}
+.misi h3 {
+    color: #00D37F;
+}
+.misi p {
+    line-height: 2.2;
+    color: #444;
+}
+
+/* ======================================= */
+/* 8. SERVICES SECTION (Efek Degradasi Ikon) */
+/* ======================================= */
+.services {
+    background-color: #fff;
+}
+.services h2 {
+    font-size: 36px;
+    color: #0D47A1;
+    margin-bottom: 40px;
+}
+.service-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.service-card {
+    width: 300px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    border: 1px solid #eee; 
+}
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #00D37F; 
+}
+.service-card img {
+    width: 150px;
+    height: 130px;
+    margin-bottom: 15px;
+    /* EFEK DEGRADASI BARU: Drop-shadow pada ikon */
+    filter: drop-shadow(0 5px 5px rgba(13, 71, 161, 0.2)); 
+    transition: filter 0.3s ease;
+}
+
+.service-card:hover img {
+    filter: drop-shadow(0 8px 8px rgba(0, 211, 127, 0.5)); /* Shadow Hijau saat hover */
+}
+
+.service-card h3 {
+    /* EFEK DEGRADASI: Gradient pada judul layanan */
+    background: linear-gradient(45deg, #3c00d3, #0D47A1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #3c00d3; 
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.service-card a {
+    color: #0D47A1;
+    font-weight: 600;
+}
+
+/* ======================================= */
+/* 9. FOOTER (Efek Degradasi Ikon) */
+/* ======================================= */
+
+.site-footer {
+    /* EFEK DEGRADASI: Gradient Biru di Footer */
+    background: linear-gradient(to bottom, #0D47A1, #0a3a83); 
+    color: #e0e0e0;
+    padding: 60px 40px 30px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-brand .logo {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* EFEK DEGRADASI: Ganti warna solid SVG di logo footer */
+.footer-brand .logo-mark svg path {
+    fill: #FFC107;
+}
+
+.brand-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+    position: relative;
+}
+
+/* Efek degradasi: Garis bawah kuning di judul footer */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 30px;
+    height: 3px;
+    background-color: #FFC107;
+    border-radius: 1px;
+}
+
+.footer-links ul, .footer-contact ul {
+    list-style: none;
+}
+
+.footer-links a, .footer-contact a {
+    color: #e0e0e0;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer-contact .contact-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.contact-icon {
+    font-size: 18px;
+    margin-right: 10px;
+    /* EFEK DEGRADASI BARU: Ikon kontak dengan gradient */
+    background: linear-gradient(45deg, #FFC107, #FF9800); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #FFC107; /* Fallback color */
+}
+
+.socials a {
+    display: inline-block;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 8px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.socials a:hover {
+    background-color: #FFC107; 
+    border-color: #FFC107;
+    color: #0D47A1;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-bottom .heart {
+    color: #FFC107;
+}
+
+.footer-mascot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 150px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+/* ======================================= */
+/* 10. RESPONSIVE MEDIA QUERIES */
+/* ======================================= */
+
+/* Layar Besar (Desktop) */
+@media (min-width: 1200px) {
+    .info-cards {
+        padding: 40px 60px;
+    }
+}
+
+/* Layar Tablet & Kecil */
+@media (max-width: 992px) {
+    section {
+        padding: 60px 20px;
+    }
+
+    /* Header */
+    header {
+        padding: 15px 20px;
+    }
+
+    /* Info Cards */
+    .info-cards {
+        gap: 20px;
+        padding: 30px 20px;
+        margin-top: -30px;
+    }
+
+    .info-cards .card {
+        min-width: 45%;
+        border-right: none;
+        padding: 10px 0;
+    }
+
+    .info-cards .card:nth-child(even)::after {
+        content: none;
+    }
+    
+    .info-cards .card:not(:last-child)::after {
+        content: none;
+    }
+
+    /* Visi Misi */
+    .visi-misi-boxes {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Footer */
+    .footer-inner {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+        text-align: center;
+    }
+
+    .footer-col h4 {
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        left: 50%; /* Posisikan garis di tengah */
+        transform: translateX(-50%);
+    }
+
+    .footer-brand .logo {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Layar Mobile */
+@media (max-width: 768px) {
+    /* START: PENAMBAHAN UNTUK HAMBURGER MENU */
+    header {
+        flex-direction: row; /* Kembali ke baris agar logo dan tombol di satu baris */
+        justify-content: space-between; /* Pisahkan logo dan tombol */
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block; /* Tampilkan tombol Hamburger di mobile */
+    }
+
+    nav {
+        /* Sembunyikan menu secara default */
+        display: none; 
+        position: absolute;
+        top: 70px; /* Di bawah header */
+        left: 0;
+        width: 100%;
+        background-color: #1565C0; /* Background menu saat terbuka */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+        text-align: left;
+    }
+
+    nav.show-menu {
+        display: block; /* Tampilkan menu saat class 'show-menu' aktif */
+    }
+
+    nav a {
+        display: block; /* Buat link menjadi blok agar menempati lebar penuh */
+        margin: 0;
+        padding: 10px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    nav a::after {
+        content: none; /* Hilangkan efek garis bawah di mobile */
+    }
+
+    nav a:hover, nav a.active {
+        background-color: #0D47A1; /* Warna hover/aktif yang jelas */
+    }
+    /* END: PENAMBAHAN UNTUK HAMBURGER MENU */
+    
+    /* Hero */
+    .hero {
+        height: 50vh; /* Dibuat lebih kecil lagi di mobile */
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p:nth-of-type(2) {
+        font-size: 15px;
+    }
+
+    /* Info Cards */
+    .info-cards {
+        flex-direction: column;
+        gap: 15px;
+        box-shadow: none;
+        background: transparent;
+        margin-top: -30px;
+    }
+
+    .info-cards .card {
+        max-width: 100%;
+        border: 1px solid #eee;
+        background-color: #fff;
+        border-radius: 8px;
+    }
+    
+    .info-cards .card:not(:last-child)::after {
+        content: none;
+    }
+
+    /* About (Perbaikan Responsif) */
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .About {
+        padding: 40px 20px;
+    }
+
+    /* KODE BARU: Perbaikan Tampilan Gambar About */
+    .about-image {
+        width: 100%; /* Pastikan kontainer gambar mengisi penuh */
+    }
+    
+    .about-image img {
+        width: 100%; /* Gambar mengisi lebar 100% kontainer */
+        max-width: 100%; /* Override max-width sebelumnya */
+        height: 300px; /* Tetapkan tinggi yang lebih moderat */
+        object-fit: cover; /* Penting: Memastikan gambar mengisi area tanpa terdistorsi */
+    }
+    /* END KODE BARU */
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-text h2::after {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -5px;
+    }
+
+    .about-text {
+        padding: 0;
+    }
+
+    /* Berita & Services */
+    .berita-grid, .service-grid {
+        flex-direction: column; /* Ubah grid menjadi tumpukan vertikal */
+        gap: 30px;
+    }
+    
+    .berita-card, .service-card {
+        width: 100%;
+        /* Tambahkan properti untuk mencegah kartu menjadi terlalu lebar di tablet */
+        max-width: none; 
+        margin: 0 auto;
+    }
+
+    /* KODE BARU: Perbaikan Gambar di Kartu Berita */
+    .berita-card img {
+        height: 200px; /* Tetapkan tinggi yang wajar untuk kartu berita */
+        object-fit: cover;
+    }
+    /* ===== ABOUT VIDEO ===== */
+.about-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.about-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Overlay gelap tipis */
+.about-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+/* Tombol sound */
+.sound-toggle {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+    font-size: 16px;
+}
+
+.sound-toggle:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+    /* END KODE BARU */
+}
+.about-image {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* VIDEO */
+.about-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* TOMBOL SOUND */
+.sound-toggle {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.sound-toggle:hover {
+    background: rgba(0,0,0,0.8);
+}

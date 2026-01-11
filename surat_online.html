@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pengajuan Surat Online - Desa Binuang</title>
+    <style>
+        /* ==================== BASE STYLES ==================== */
+        :root {
+            --primary-color: #0d47a1; /* Biru Gelap - seperti di logo */
+            --success-color: #28a745; /* Hijau untuk Submit */
+            --danger-color: #dc3545; /* Merah untuk Batal */
+            --text-color: #333;
+            --bg-light: #f4f6f9;
+            --border-color: #dee2e6;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            background-color: var(--bg-light); 
+            color: var(--text-color);
+        }
+
+        .container { 
+            max-width: 900px; /* Lebar lebih besar */
+            margin: auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+        }
+
+        /* ==================== HEADER & JUDUL ==================== */
+        header {
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #6c757d;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        h2 { 
+            color: var(--primary-color); 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* ==================== SECTION (Persyaratan/Upload) ==================== */
+        .section { 
+            margin-bottom: 35px; 
+            padding: 20px; 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            background-color: #fcfcfc;
+        }
+
+        .section ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-info { 
+            background-color: #e3f2fd; /* Biru muda */
+            color: #0288d1;
+            padding: 15px; 
+            border-radius: 5px; 
+            border-left: 5px solid var(--primary-color);
+            font-size: 0.9em;
+        }
+
+        /* ==================== FORM ELEMENTS ==================== */
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; /* Lebih tebal */
+            color: var(--text-color);
+        }
+
+        .form-group input[type="text"], 
+        .form-group input[type="email"], /* Tambahan untuk Formspree */
+        .form-group select, 
+        .form-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input[type="file"] {
+            padding: 10px 0;
+        }
+
+        /* Efek fokus pada input */
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 71, 161, 0.25);
+            outline: none;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn-group { 
+            display: flex; /* Menggunakan Flexbox */
+            justify-content: flex-end; /* Posisikan ke kanan */
+            margin-top: 30px; 
+            gap: 15px; /* Jarak antar tombol */
+        }
+
+        .btn { 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-submit { 
+            background-color: var(--success-color); 
+            color: white; 
+        }
+        .btn-submit:hover {
+            background-color: #1e7e34;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel { 
+            background-color: var(--danger-color); 
+            color: white; 
+        }
+        .btn-cancel:hover {
+            background-color: #bd2130;
+            transform: translateY(-1px);
+        }
+
+        /* ==================== STATUS PROSES ==================== */
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+        
+        ol li {
+            margin-bottom: 8px;
+        }
+        
+        /* Media Query untuk Responsif */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">← Kembali ke Beranda</a> | Layanan Publik
+        </header>
+
+        <h2>📝 Formulir Pengajuan Surat Online</h2>
+        
+        <div class="section">
+            <h3>Persyaratan Dokumen</h3>
+            <p>Mohon siapkan dokumen berikut dalam format digital (JPG/PDF) sebelum mengajukan permohonan:</p>
+            <ul>
+                <li>Scan Kartu Tanda Penduduk (KTP) Asli</li>
+                <li>Scan Kartu Keluarga (KK) Asli</li>
+                <li>Dokumen Pendukung Lain (Tergantung jenis surat yang dipilih)</li>
+            </ul>
+            <div class="alert-info">
+                <strong>Catatan Penting:</strong> Formspree versi gratis tidak mendukung pengiriman file. Anda hanya akan menerima data teks ini via email. Mohon arahkan pemohon untuk mengirim file melalui WhatsApp atau link upload terpisah.
+            </div>
+        </div>
+        
+        <form action="https://formspree.io/f/xdkjorwa" method="POST">
+            
+            <div class="form-group">
+                <label for="jenis_surat">Jenis Surat yang Diajukan:</label>
+                <select id="jenis_surat" name="Jenis_Surat" required>
+                    <option value="">-- Pilih Jenis Surat --</option>
+                    <option value="Pengantar KK">Surat Pengantar Pembuatan KK</option>
+                    <option value="Pengantar KTP">Surat Pengantar Pembuatan KTP</option>
+                    <option value="SKTM">Surat Keterangan Tidak Mampu (SKTM)</option>
+                    <option value="Domisili">Surat Keterangan Domisili</option>
+                    <option value="Lainnya">Lainnya...</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="nama_pemohon">Nama Lengkap Pemohon:</label>
+                <input type="text" id="nama_pemohon" name="Nama_Pemohon" placeholder="Masukkan nama lengkap sesuai KTP" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nik">Nomor Induk Kependudukan (NIK):</label>
+                <input type="text" id="nik" name="NIK" pattern="[0-9]{16}" maxlength="16" placeholder="Masukkan 16 digit NIK" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email_pemohon">Alamat Email Kontak:</label>
+                <input type="email" id="email_pemohon" name="_replyto" placeholder="Masukkan email Anda untuk notifikasi" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tujuan">Tujuan Permohonan/Keterangan Tambahan:</label>
+                <textarea id="tujuan" name="Tujuan_Permohonan" rows="4" placeholder="Jelaskan secara singkat dan jelas tujuan Anda mengajukan surat ini..." required></textarea>
+            </div>
+            
+            <div class="section">
+                <h3>💾 Upload Dokumen Pendukung (Hanya Nama File yang Terkirim)</h3>
+                <div class="form-group">
+                    <label for="file_ktp">Scan KTP (PDF/JPG) - *Harap kirimkan via WhatsApp*:</label>
+                    <input type="file" id="file_ktp" name="Nama_File_KTP" accept=".pdf, .jpg, .jpeg" required>
+                </div>
+                <div class="form-group">
+                    <label for="file_kk">Scan KK (PDF/JPG) - *Harap kirimkan via WhatsApp*:</label>
+                    <input type="file" id="file_kk" name="Nama_File_KK" accept=".pdf, .jpg, .jpeg" required>
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button type="button" class="btn btn-cancel" onclick="window.location.href='index.html';">Batal</button>
+                <button type="submit" class="btn btn-submit">Submit Pengajuan</button> 
+            </div>
+
+            <input type="hidden" name="_subject" value="Pengajuan Surat Baru Desa Binuang">
+            
+        </form>
+        
+        <hr>
+
+        <h3>➡️ Alur Proses Pengajuan</h3>
+        <p>Setelah Anda menekan tombol "Submit Pengajuan", proses akan melalui tahapan berikut:</p>
+        <ol>
+            <li>**Pengajuan Diproses:** Data teks Anda diterima via email (**Formspree**).</li>
+            <li>**Diverifikasi Petugas:** Petugas desa memeriksa data dan meminta dokumen fisik atau digital (jika belum dikirim) (**Estimasi: 1x24 jam**).</li>
+            <li>**Surat Ditandatangani:** Surat disiapkan dan ditandatangani oleh Kepala Desa/Lurah.</li>
+            <li>**Surat Siap Diambil/Diunduh:** Anda akan menerima notifikasi status. Surat dapat diambil di kantor desa atau diunduh secara digital.</li>
+        </ol>
+        
+    </div>
+</body>
+</html>

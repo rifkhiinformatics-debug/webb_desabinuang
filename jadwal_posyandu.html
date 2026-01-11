@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal dan Informasi Posyandu - Desa Binuang</title>
+    <style>
+        /* ==================== STYLES SAMA DENGAN FORM SURAT ONLINE ==================== */
+        :root {
+            --primary-color: #0d47a1; 
+            --text-color: #333;
+            --bg-light: #f4f6f9;
+            --border-color: #dee2e6;
+            --secondary-color: #1e88e5; /* Biru Lebih Terang untuk Aksen Posyandu */
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px;
+            background-color: var(--bg-light); 
+            color: var(--text-color);
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+        }
+
+        header {
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #6c757d;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        h2 { 
+            color: var(--primary-color); 
+            border-bottom: 3px solid var(--primary-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        /* ==================== TABLE STYLE ==================== */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .schedule-table th, .schedule-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .schedule-table th {
+            background-color: var(--primary-color);
+            color: white;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background-color: #f8f8fa; /* Warna selang-seling */
+        }
+        
+        .schedule-table tr:hover {
+            background-color: #e9ecef; /* Efek hover */
+        }
+
+        /* ==================== CARD STYLE (Penjelasan Posyandu) ==================== */
+        .posyandu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .posyandu-card {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-left: 5px solid var(--secondary-color); /* Menggunakan secondary color untuk card */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .posyandu-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        
+        .location-info {
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #0288d1;
+        }
+        
+        /* ==================== KONTAK/PETA ==================== */
+        .info-contact {
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        /* Media Query untuk Responsif */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            .schedule-table th, .schedule-table td {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">← Kembali ke Beranda</a> | Pelayanan Kesehatan
+        </header>
+
+        <h2>🗓️ Jadwal dan Lokasi Posyandu Desa Binuang</h2>
+        
+        <h3>Jadwal Pelayanan Bulan Ini</h3>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Nama Posyandu</th>
+                    <th>Lokasi Dusun</th>
+                    <th>Tanggal Pelaksanaan</th>
+                    <th>Jenis Layanan Utama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Posyandu Dahlia**</td>
+                    <td>Dusun Binuang</td>
+                    <td>Setiap tanggal 5</td>
+                    <td>Penimbangan Balita & Vitamin A</td>
+                </tr>
+                <tr>
+                    <td>**Posyandu Tulip**</td>
+                    <td>Dusun Lapao</td>
+                    <td>Setiap tanggal 12</td>
+                    <td>Imunisasi Dasar & Pemeriksaan Bumil</td>
+                </tr>
+                <tr>
+                    <td>**Posyandu Edelweiss**</td>
+                    <td>Dusun Ballewe</td>
+                    <td>Setiap tanggal 20</td>
+                    <td>Pemeriksaan Lansia & Konsultasi Gizi</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🏥 Profil 3 Posyandu Kesehatan di Binuang</h2>
+        <p>Desa Binuang memiliki tiga Pos Pelayanan Terpadu (Posyandu) yang tersebar di setiap Dusun, yaitu **Dusun Binuang, Dusun Lapao, dan Dusun Ballewe**, untuk memastikan layanan kesehatan merata di seluruh wilayah desa.</p>
+        
+        <div class="posyandu-grid">
+            
+            <div class="posyandu-card">
+                <h4>1. Posyandu Dahlia</h4>
+                <p>Melayani area **Dusun Binuang** (Pusat Desa). Fokus utama Posyandu ini adalah **Kesehatan Ibu dan Anak (KIA)**, terutama penimbangan balita rutin dan pemberian makanan tambahan.</p>
+                <p><strong>Program Tambahan:</strong> Kelas memasak MPASI dan Konseling Perencanaan Kehamilan.</p>
+                <div class="location-info">
+                    **Lokasi:** Balai Serbaguna Dusun Binuang (Dekat Kantor Desa).
+                </div>
+            </div>
+            
+            <div class="posyandu-card">
+                <h4>2. Posyandu Tulip</h4>
+                <p>Melayani area **Dusun Lapao**. Posyandu ini menjadi pusat **Imunisasi wajib dasar dan lanjutan** bagi bayi dan anak, serta melayani pemeriksaan rutin ibu hamil.</p>
+                <p><strong>Program Tambahan:</strong> Senam Ibu Hamil dan Pemeriksaan Gula Darah berkala.</p>
+                <div class="location-info">
+                    **Lokasi:** Gedung Posyandu Tetap Dusun Lapao.
+                </div>
+            </div>
+            
+            <div class="posyandu-card">
+                <h4>3. Posyandu Edelweiss</h4>
+                <p>Melayani area **Dusun Ballewe**. Posyandu ini berfokus pada **Kesehatan Lansia** dan **Kesehatan Remaja** untuk pencegahan stunting dan penyuluhan kesehatan.</p>
+                <p><strong>Program Tambahan:</strong> Pengukuran Tekanan Darah Gratis, Penyuluhan Tumbuh Kembang Anak.</p>
+                <div class="location-info">
+                    **Lokasi:** Rumah Kepala Dusun Ballewe (atau lokasi tetap lainnya).
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="info-contact">
+            <h3>Informasi dan Kontak</h3>
+            <p>Untuk informasi lebih lanjut atau pertanyaan mendesak mengenai jadwal dan layanan, silakan hubungi kontak berikut:</p>
+            <ul>
+                <li>**Bidan Desa:** Ibu Siti, S.Kep. (0812-xxxx-xxxx)</li>
+                <li>**Ketua Kader Posyandu:** Ibu Fatimah (0857-xxxx-xxxx)</li>
+                <li>**Puskesmas Pembantu (Pustu) Binuang:** (0511-xxxxxx)</li>
+            </ul>
+        </div>
+        
+    </div>
+</body>
+</html>
